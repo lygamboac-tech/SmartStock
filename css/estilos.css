@@ -1,7 +1,6 @@
-
 body {
     font-family: Arial, sans-serif;
-    background-color: lightgrey;
+    background-color: #f0f2f5;
     margin: 0;
     padding: 0;
 }
@@ -10,19 +9,37 @@ header {
     background-color: darkblue;
     color: white;
     text-align: center;
-    padding: 25px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 28px;
+header img {
+    height: 50px;
+    width: auto;
+    filter: brightness(0) invert(1);
 }
 
-header p {
-    margin: 5px 0 0 0;
-    font-size: 14px;
+header h1 { margin: 0; font-size: 26px; }
+header p { margin: 5px 0 0 0; font-size: 13px; opacity: 0.8; }
+
+.contenedor-dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 1300px;
+    margin: 20px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
 }
 
+@media (min-width: 850px) {
+    .contenedor-dashboard {
+        grid-template-columns: 350px 1fr;
+    }
+}
 
 .tarjeta-login {
     max-width: 350px;
@@ -31,68 +48,62 @@ header p {
     padding: 30px;
     border: 1px solid silver;
     border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
 
-.tarjeta-login h2 {
-    text-align: center;
-    color: darkblue;
-    margin-top: 0;
-}
-
+.tarjeta-login h2 { text-align: center; color: darkblue; margin-top: 0; }
 
 .bloque-contenido {
-    max-width: 800px;
-    margin: 30px auto;
     background-color: white;
-    padding: 25px;
+    padding: 20px;
+    margin-bottom: 20px;
     border: 1px solid silver;
     border-radius: 8px;
-    box-sizing: border-box;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
 }
 
 .bloque-contenido h2 {
     margin-top: 0;
     color: darkblue;
-    font-size: 20px;
+    font-size: 18px;
     border-bottom: 2px solid lightblue;
-    padding-bottom: 8px;
+    padding-bottom: 6px;
 }
 
-
 .tarjeta-balance {
-    background-color: lightgreen;
+    background-color: #e8f5e9;
     text-align: center;
     border: 2px solid green;
 }
 
 #total-ganancias {
-    font-size: 36px;
+    font-size: 32px;
     font-weight: bold;
     color: darkgreen;
-    margin: 10px 0;
+    margin: 8px 0;
 }
 
 form label {
     display: block;
     font-weight: bold;
     margin-top: 10px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
+    font-size: 13px;
 }
 
 input {
     width: 100%;
-    padding: 10px;
-    margin-bottom: 10px;
+    padding: 8px;
+    margin-bottom: 8px;
     box-sizing: border-box;
     border: 1px solid grey;
     border-radius: 4px;
 }
 
-
 button {
-    padding: 12px;
+    padding: 10px;
     font-weight: bold;
-    font-size: 14px;
+    font-size: 13px;
     cursor: pointer;
     border: none;
     border-radius: 4px;
@@ -100,39 +111,19 @@ button {
 
 .btn-ingresar { background-color: lightblue; color: black; width: 100%; }
 .btn-guardar { background-color: green; color: white; width: 100%; margin-top: 10px; }
-.btn-salir { background-color: grey; color: white; width: 200px; }
+.btn-salir { background-color: #757575; color: white; width: 100%; }
 
+.btn-vender { background-color: orange; color: black; padding: 5px 10px; font-size: 11px; margin-right: 4px; }
+.btn-eliminar { background-color: red; color: white; padding: 5px 10px; font-size: 11px; }
 
-.btn-vender { background-color: orange; color: black; padding: 6px 12px; font-size: 12px; margin-right: 5px; }
-.btn-eliminar { background-color: red; color: white; padding: 6px 12px; font-size: 12px; }
-
-
-.tabla-responsiva {
-    width: 100%;
-    overflow-x: auto;
-    margin-top: 15px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 600px;
-}
-
-th, td {
-    border: 1px solid silver;
-    padding: 10px;
-    text-align: left;
-}
-
-th {
-    background-color: darkblue;
-    color: white;
-}
+.tabla-responsiva { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 650px; }
+th, td { border: 1px solid silver; padding: 8px; text-align: left; font-size: 13px; }
+th { background-color: darkblue; color: white; }
 
 .etiqueta-error {
     color: red;
     text-align: center;
     font-weight: bold;
-    margin-top: 15px;
+    margin-top: 12px;
 }

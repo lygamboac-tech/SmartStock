@@ -9,15 +9,18 @@
 <body>
 
     <header>
-        <h1>SmartStock PRO</h1>
-        <p>Gestión de Inventarios y Control de Ventas Diarias</p>
+        <img src ="https://cdn-icons-png.flaticon.com/512/2897/2897808.png" alt ="Logo SmartStock">
+        <div>
+            <h1>SmartStock PRO</h1>
+            <p>Gestión de Inventarios y Control de Ventas Diarias</p>
+        </div>
     </header>
 
     <section id ="seccion-login" class ="tarjeta-login">
         <h2>Ingreso al Sistema</h2>
         <p>Introduce tus credenciales de administrador</p>
         <form id ="formulario-login">
-            <label>Usuario corporativo</label>
+            <label>Usuario</label>
             <input type ="text" id ="usuario" required placeholder="Ej. admin">
             
             <label>Contraseña</label>
@@ -28,74 +31,83 @@
         </form>
     </section>
 
-    <main id ="inventario-principal" style ="display:none;">
+    <main id ="inventario-principal" class ="contenedor-dashboard" style ="display:none;">
         
-        <section class ="bloque-contenido">
-            <h2>Añadir Nuevo Producto al Stock</h2>
-            <form id ="formulario-inventario">
-                <label>Nombre del artículo:</label>
-                <input type ="text" id ="nombre" required placeholder="Ej. Arroz 1kg">
-                
-                <label>Categoría / Tipo de producto:</label>
-                <input type ="text" id ="tipo" required placeholder="Ej. Alimentos">
-                
-                <label>Precio Costo Base ($):</label>
-                <input type ="number" id ="precio" required min="0" placeholder="Ej. 3000">
-                
-                <label>Unidades Iniciales en Stock:</label>
-                <input type ="number" id ="stock" required min="0" placeholder="Ej. 10">
-                
-                <button type ="submit" class ="btn-guardar">Calcular y Registrar Producto</button>
-            </form>
-        </section>
+        <div class ="columna-izquierda">
+            
+            <section class ="bloque-contenido tarjeta-balance">
+                <h3>Total Ventas del Día (Caja Activa)</h3>
+                <div id ="total-ganancias">$0</div>
+                <p>Dinero real ingresado por las ventas de hoy</p>
+            </section>
 
-        <section class ="bloque-contenido tarjeta-balance">
-            <h3>Total Ventas del Día (Caja Activa)</h3>
-            <div id ="total-ganancias">$0</div>
-            <p>Dinero real ingresado por las ventas de hoy</p>
-        </section>
+            <section class ="bloque-contenido">
+                <h2>Registrar Artículo</h2>
+                <form id ="formulario-inventario">
+                    <label>Nombre del artículo:</label>
+                    <input type ="text" id ="nombre" required placeholder="Ej. Arroz 1kg">
+                    
+                    <label>Categoría / Tipo:</label>
+                    <input type ="text" id ="tipo" required placeholder="Ej. Alimentos">
+                    
+                    <label>Precio Costo Base ($):</label>
+                    <input type ="number" id ="precio" required min="0" placeholder="Ej. 3000">
 
-        <section class ="bloque-contenido">
-            <h2>Inventario General y Estructura de Precios</h2>
-            <div class ="tabla-responsiva">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Producto</th>
-                            <th>Categoría</th>
-                            <th>Costo Base</th>
-                            <th>IVA (19%)</th>
-                            <th>P. Venta (+20%)</th>
-                            <th>Stock</th>
-                            <th>Acción</th>
-                        </tr>
-                    </thead>
-                    <tbody id ="tablaProductos">
-                        </tbody>
-                </table>
+                    <label>Porcentaje de Ganancia Deseado (%):</label>
+                    <input type ="number" id ="ganancia" required min="1" max="500" placeholder="Ej. 20">
+                    
+                    <label>Unidades en Stock:</label>
+                    <input type ="number" id ="stock" required min="0" placeholder="Ej. 10">
+                    
+                    <button type ="submit" class ="btn-guardar">Calcular y Registrar</button>
+                </form>
+            </section>
+
+            <div style ="text-align: center; margin: 20px 0;">
+                <button id ="btn-salir" class ="btn-salir">Cerrar Sesión del Sistema</button>
             </div>
-        </section>
+        </div>
 
-        <section class ="bloque-contenido">
-            <h2>Libro Diario de Ventas Registradas</h2>
-            <div class ="tabla-responsiva">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Hora de Venta</th>
-                            <th>Artículo Vendido</th>
-                            <th>Precio Cobrado</th>
-                        </tr>
-                    </thead>
-                    <tbody id ="tablaVentas">
-                        </tbody>
-                </table>
-            </div>
-        </section>
+        <div class ="columna-derecha">
+            
+            <section class ="bloque-contenido">
+                <h2>Inventario General y Estructura de Precios</h2>
+                <div class ="tabla-responsiva">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Costo Base</th>
+                                <th>IVA (19%)</th>
+                                <th>P. Venta</th>
+                                <th>Stock</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id ="tablaProductos">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
 
-        <section style ="text-align: center; margin-bottom: 40px;">
-            <button id ="btn-salir" class ="btn-salir">Cerrar Sesión del Sistema</button>
-        </section>
+            <section class ="bloque-contenido">
+                <h2>Libro Diario de Ventas Registradas</h2>
+                <div class ="tabla-responsiva">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hora de Venta</th>
+                                <th>Artículo Vendido</th>
+                                <th>Precio Cobrado</th>
+                            </tr>
+                        </thead>
+                        <tbody id ="tablaVentas">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
 
     </main>
 
