@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang ="es">
+<head>
+    <meta charset ="UTF-8">
+    <meta name ="viewport" content ="width=device-width, initial-scale=1.0">
+    <title>SmartStock</title>
+    <link rel ="stylesheet" href ="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>SmartStock PRO</h1>
+        <p>Gestión de Inventarios y Control de Ventas Diarias</p>
+    </header>
+
+    <section id ="seccion-login" class ="tarjeta-login">
+        <h2>Ingreso al Sistema</h2>
+        <p>Introduce tus credenciales de administrador</p>
+        <form id ="formulario-login">
+            <label>Usuario corporativo</label>
+            <input type ="text" id ="usuario" required placeholder="Ej. admin">
+            
+            <label>Contraseña</label>
+            <input type ="password" id ="clave" required placeholder="••••">
+            
+            <button type ="submit" class ="btn-ingresar">Autenticar Empresa</button>
+            <p id ="error-login" class ="etiqueta-error" style ="display:none;">Credenciales incorrectas.</p>
+        </form>
+    </section>
+
+    <main id ="inventario-principal" style ="display:none;">
+        
+        <section class ="bloque-contenido">
+            <h2>Añadir Nuevo Producto al Stock</h2>
+            <form id ="formulario-inventario">
+                <label>Nombre del artículo:</label>
+                <input type ="text" id ="nombre" required placeholder="Ej. Arroz 1kg">
+                
+                <label>Categoría / Tipo de producto:</label>
+                <input type ="text" id ="tipo" required placeholder="Ej. Alimentos">
+                
+                <label>Precio Costo Base ($):</label>
+                <input type ="number" id ="precio" required min="0" placeholder="Ej. 3000">
+                
+                <label>Unidades Iniciales en Stock:</label>
+                <input type ="number" id ="stock" required min="0" placeholder="Ej. 10">
+                
+                <button type ="submit" class ="btn-guardar">Calcular y Registrar Producto</button>
+            </form>
+        </section>
+
+        <section class ="bloque-contenido tarjeta-balance">
+            <h3>Total Ventas del Día (Caja Activa)</h3>
+            <div id ="total-ganancias">$0</div>
+            <p>Dinero real ingresado por las ventas de hoy</p>
+        </section>
+
+        <section class ="bloque-contenido">
+            <h2>Inventario General y Estructura de Precios</h2>
+            <div class ="tabla-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Costo Base</th>
+                            <th>IVA (19%)</th>
+                            <th>P. Venta (+20%)</th>
+                            <th>Stock</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id ="tablaProductos">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class ="bloque-contenido">
+            <h2>Libro Diario de Ventas Registradas</h2>
+            <div class ="tabla-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hora de Venta</th>
+                            <th>Artículo Vendido</th>
+                            <th>Precio Cobrado</th>
+                        </tr>
+                    </thead>
+                    <tbody id ="tablaVentas">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section style ="text-align: center; margin-bottom: 40px;">
+            <button id ="btn-salir" class ="btn-salir">Cerrar Sesión del Sistema</button>
+        </section>
+
+    </main>
+
+    <script src ="js/app.js"></script>
+</body>
+</html>
